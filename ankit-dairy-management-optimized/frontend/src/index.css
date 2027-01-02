@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    @apply bg-brand-bg text-brand-navy antialiased;
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+  }
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #cbd5e1 transparent;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-white rounded-2xl border border-slate-200/80 shadow-card;
+  }
+  .input {
+    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-brand-navy placeholder:text-slate-400 outline-none transition focus:border-brand-orange focus:ring-2 focus:ring-brand-orange/25 disabled:bg-slate-100 disabled:text-slate-500;
+  }
+  .label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5;
+  }
+  .table-base {
+    @apply w-full text-sm text-left;
+  }
+  .table-base thead th {
+    @apply px-4 py-3 text-[11px] font-semibold uppercase tracking-wider text-slate-500 bg-slate-50 border-b border-slate-200 whitespace-nowrap;
+  }
+  .table-base tbody td {
+    @apply px-4 py-3 border-b border-slate-100 align-middle;
+  }
+  .table-base tbody tr:last-child td {
+    @apply border-b-0;
+  }
+  .table-base tbody tr:hover {
+    @apply bg-slate-50/70;
+  }
+}
+
+/* Orange scanner corner animation */
+@keyframes scanLine {
+  0% { top: 6%; opacity: 0.4; }
+  50% { top: 92%; opacity: 1; }
+  100% { top: 6%; opacity: 0.4; }
+}
+.scan-line {
+  animation: scanLine 2.6s ease-in-out infinite;
+}
